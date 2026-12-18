@@ -1,0 +1,35 @@
+# CampusIQ - do not commit these
+
+# Virtual environments
+.venv/
+venv/
+
+# Local environment files (never commit real secrets)
+.env
+.env.local
+!.env.example
+
+# Python caches
+__pycache__/
+*.py[cod]
+*.so
+.Python
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Local SQLite data (recreated + seeded by initialize_database() on every run;
+# Streamlit Community Cloud local storage is not durable across redeploys)
+*.db
+
+# Knowledge-base vector store (rebuilt on every app startup via rag.py;
+# regenerated locally and on Cloud deployments)
+data/chroma_db/
+data/knowledge_base/*.txt
+data/knowledge_base/*.pdf
+!data/knowledge_base/README.md
+
+# OS
+.DS_Store
+Thumbs.db
+.agent_review.log

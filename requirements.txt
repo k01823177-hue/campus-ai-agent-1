@@ -1,0 +1,21 @@
+# CampusIQ runtime dependencies.
+# Pinned to versions installed and tested on Python 3.13 (also supported by
+# Streamlit Community Cloud). Regenerate with:
+#   .venv\Scripts\pip freeze > requirements.txt
+
+# LangChain agent framework (0.3.x keeps create_tool_calling_agent + AgentExecutor
+# in langchain.agents; 1.x moved them to LangGraph packages).
+langchain==0.3.30
+langchain-core==0.3.86
+langchain-groq==0.2.5          # Groq chat model (CampusIQ's LLM)
+langchain-text-splitters==0.3.11  # RecursiveCharacterTextSplitter for RAG chunking
+groq==0.37.1                    # Groq API client
+
+streamlit==1.68.0               # web UI: chat interface, sidebar, session state
+python-dotenv==1.2.4            # loads local .env for development (.env never committed)
+
+# RAG / knowledge-base dependencies (rag.py)
+# Embedding provider: scikit-learn TfidfVectorizer (pure Python, no API key,
+# no model download). Works on Streamlit Community Cloud without build tools.
+pypdf==4.3.1                    # PDF text extraction for knowledge-base ingestion
+scikit-learn==1.10.0            # TF-IDF vector embeddings + cosine-similarity retrieval
